@@ -1,6 +1,34 @@
 # calcolione
 
-A method to exercise daily occurring physics and maths problems to train your mind.
+A terminal app for practicing physics and math word problems: it generates a
+random exercise, you answer with a number and a unit, and it tells you if
+you're right.
+
+## Status
+
+In development / prototype. The core loop works end to end: load an exercise,
+accept a numeric-plus-unit answer, evaluate it with a 1% tolerance, give
+feedback, move to the next exercise. Not published or packaged anywhere.
+
+Next steps:
+
+1. Add automated tests.
+2. Move from the terminal UI to a web UI.
+3. Replace the JSON exercise store with a database, and polish the API.
+
+## Tech stack
+
+- Python 3.9
+- [`pint`](https://pint.readthedocs.io/) for unit-aware quantities
+- [`prompt_toolkit`](https://python-prompt-toolkit.readthedocs.io/) for the
+  terminal UI
+
+## Built with Claude Code
+
+Most of this project is hand-written. Claude Code is used specifically for
+the terminal UI code in `calcolione/ui/`, through scoped tasks (e.g.
+"implement a prompt_toolkit exercise screen with a command-mode footer"),
+with every change reviewed before merging.
 
 ## Installation
 
@@ -45,6 +73,17 @@ Start the exercise session:
 ```bash
 calcolione
 ```
+
+Once running, type `:` to enter command mode, then one of:
+
+| Command        | Effect                                   |
+| -------------- | ---------------------------------------- |
+| `:next` / `:n` | Load the next exercise                   |
+| `:restart`     | Reload the current exercise from scratch |
+| `:help` / `:h` | Toggle the help/keybindings screen       |
+| `:quit` / `:q` | Exit                                     |
+
+Press `Escape` to close the help screen.
 
 Available flags:
 
@@ -109,5 +148,15 @@ python scripts/test_inputs.py --inputs scripts/test_inputs.json --exercise calco
 Test cases are defined in `scripts/test_inputs.json`. Each case specifies an input string and
 an expected outcome (`correct`, `wrong`, `no_change`, `error_undefined_unit`, `error_dimensionality`,
 `error_offset_unit`, `error_assertion`, `error_unexpected`, or `unknown` for pint-defined behavior).
+
+**Known issue:** the `correct_si` and `correct_km` cases in `scripts/test_inputs.json`
+assume one specific exercise (`kinematics_001`) is loaded, but
+`Exercise.get_exercise_from_json` picks a random exercise each run, so these
+two cases fail whenever a different exercise is picked. This file is an old
+artifact and will be removed/replaced as part of the test-suite work above.
+
+## License
+
+No license yet. This is a prototype, not intended for reuse or deployment.
 
 In order to contribute to this project please refer to the [`CONTRIBUTING.md`](./CONTRIBUTING.md).
