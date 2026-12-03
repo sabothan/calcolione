@@ -15,6 +15,7 @@ Next steps:
 1. Add automated tests.
 2. Move from the terminal UI to a web UI.
 3. Replace the JSON exercise store with a database, and polish the API.
+4. Upgrade to a current Python version before any deployment.
 
 ## Tech stack
 
