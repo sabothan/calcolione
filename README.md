@@ -1,6 +1,6 @@
 # calcolione
 
-A terminal app for practicing physics and math word problems: it generates a
+A terminal app for practising physics and math word problems: it generates a
 random exercise, you answer with a number and a unit, and it tells you if
 you're right.
 
@@ -15,6 +15,7 @@ Next steps:
 1. Add automated tests.
 2. Move from the terminal UI to a web UI.
 3. Replace the JSON exercise store with a database, and polish the API.
+4. Upgrade to a current Python version before any deployment.
 
 ## Tech stack
 
@@ -43,7 +44,7 @@ cd calcolione
 ```
 
 The project can be easily installed using `pip` and `conda`.
-If you don't have installed the package and environment manager `conda` yet,
+If you don't have the package and environment manager `conda` installed yet,
 follow the [`miniconda Installation Guide`](https://www.anaconda.com/docs/getting-started/miniconda/install/overview).
 
 Once `conda` is set up, create a dedicated environment and install
@@ -111,13 +112,11 @@ If you are a developer, you may clone the project and install it in editable mod
 dependencies:
 
 ```bash
-git clone https://github.com/sabothan/calcolione.git
-cd calcolione
 pip install -e . --group dev
 ```
 
 **Note:**
-the feature of dependency-groups for `pip` is only available for version `pip>=25.1`.
+requires `pip>=25.1`.
 
 ### Headless test runner
 
