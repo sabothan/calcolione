@@ -171,7 +171,9 @@ def run_tests(inputs_file: Path, exercise_file: Path) -> list[CaseResult]:
 
     for case in cases:
         # Reload exercise for each case so state doesn't bleed between runs
-        exercise = Exercise.get_exercise_from_json(exercise_file)
+        exercise = Exercise.get_exercise_from_json(
+            exercise_file, include_id=case.get("exercise_id")
+        )
 
         case_id = case["id"]
         description = case["description"]
