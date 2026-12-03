@@ -33,7 +33,7 @@ with every change reviewed before merging.
 ## Installation
 
 At the moment, as this project is not available as a binary or built package,
-it can only be build and installed locally.
+it can only be built and installed locally.
 
 First clone this repository and `cd` into the project folder:
 
@@ -102,21 +102,10 @@ calcolione --clear-logfile   # clear the log file
 
 ### Environment setup
 
-The project can be easily installed using `pip` and `conda`.
-If you don't have installed the package and environment manager `conda` yet,
-follow the [`miniconda Installation Guide`](https://www.anaconda.com/docs/getting-started/miniconda/install/overview).
+Follow the [Installation](#installation) steps above to create and activate
+the `calcolione` conda environment.
 
-Once `conda` is set up, create a dedicated environment and install
-Python 3.9 to it:
-
-```bash
-conda create -n calcolione python=3.9 -y
-conda activate calcolione
-```
-
-Now, with the `conda` environment active you can install the project dependencies:
-
-### Installation
+### Editable install with dev dependencies
 
 If you are a developer, you may clone the project and install it in editable mode and include the development
 dependencies:
@@ -149,11 +138,9 @@ Test cases are defined in `scripts/test_inputs.json`. Each case specifies an inp
 an expected outcome (`correct`, `wrong`, `no_change`, `error_undefined_unit`, `error_dimensionality`,
 `error_offset_unit`, `error_assertion`, `error_unexpected`, or `unknown` for pint-defined behavior).
 
-**Known issue:** the `correct_si` and `correct_km` cases in `scripts/test_inputs.json`
-assume one specific exercise (`kinematics_001`) is loaded, but
-`Exercise.get_exercise_from_json` picks a random exercise each run, so these
-two cases fail whenever a different exercise is picked. This file is an old
-artifact and will be removed/replaced as part of the test-suite work above.
+The `correct_si` and `correct_km` cases pin a specific exercise
+(`"exercise_id": "kinematics_001"`) instead of relying on the normally random
+exercise selection, so their expected answers stay valid.
 
 ## License
 
