@@ -25,20 +25,27 @@ class Exercise:
 
     @classmethod
     def get_exercise_from_json(
-        cls, exercise_file: Path = EXERCISE_FILE, exclude_id: str | None = None
+        cls,
+        exercise_file: Path = EXERCISE_FILE,
+        exclude_id: str | None = None,
+        include_id: str | None = None,
     ) -> Self:
-        """Read a random exercise from a JSON file.
+        """Read an exercise from a JSON file.
 
         Args:
             exercise_file (Path, optional): Path to the JSON file containing the exercises.
             exclude_id (str, optional): The ID of the exercise that shall NOT be loaded.
+                Ignored if `include_id` is given.
+            include_id (str, optional): If given, load exactly this exercise
+                instead of picking randomly.
 
         Returns:
-            Exercise: A randomly selected exercise.
+            Exercise: The selected exercise.
 
         Raises:
             FileNotFoundError: If the exercise file does not exist.
-            ValueError: If the exercise file contains no exercises.
+            ValueError: If the exercise file contains no exercises, or
+                `include_id` does not match any exercise.
         """
         if not exercise_file.is_file():
             raise FileNotFoundError(f"The JSON file at {exercise_file} cannot be found")
@@ -50,13 +57,22 @@ class Exercise:
         if not exercises:
             raise ValueError(f"No exercises found in {exercise_file}")
 
-        # TODO implement randomising values
-        # TODO implement filtering by difficulty and category
-        candidates = (
-            [e for e in exercises if e["id"] != exclude_id] if exclude_id else exercises
-        )
-        if not candidates:
-            candidates = exercises  # fallback if only one exercise exists
+        if include_id is not None:
+            candidates = [e for e in exercises if e["id"] == include_id]
+            if not candidates:
+                raise ValueError(
+                    f"No exercise with id {include_id!r} found in {exercise_file}"
+                )
+        else:
+            # TODO implement randomising values
+            # TODO implement filtering by difficulty and category
+            candidates = (
+                [e for e in exercises if e["id"] != exclude_id]
+                if exclude_id
+                else exercises
+            )
+            if not candidates:
+                candidates = exercises  # fallback if only one exercise exists
         exercise = random.choice(candidates)
 
         return cls(
